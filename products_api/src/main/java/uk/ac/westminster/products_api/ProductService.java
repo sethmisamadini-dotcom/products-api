@@ -1,4 +1,5 @@
 
+
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
@@ -63,5 +64,17 @@ public class ProductService {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
+    }
+
+    // Tutorial 5 - Activity 5: Polymorphism
+    public List<String> getAllSummaries() {
+
+        List<String> summaries = new ArrayList<>();
+
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+
+        return summaries;
     }
 }

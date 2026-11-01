@@ -23,9 +23,11 @@ public class ProductController {
         return productService.getProductById(id).orElse(null);
     }
 
-    // Add a new product
+    // Add a new digital product
+    // Tutorial 5 - Activity 3: Abstract Product cannot
+    // be directly instantiated by Jackson.
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
@@ -40,5 +42,13 @@ public class ProductController {
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
     }
+
+    // Tutorial 5 - Activity 5: Polymorphism
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
 }
+
+
 

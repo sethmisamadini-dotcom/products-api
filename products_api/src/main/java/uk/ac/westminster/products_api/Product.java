@@ -1,20 +1,13 @@
-package uk.ac.westminster.products_api;public class Product {
+
+package uk.ac.westminster.products_api;
+
+public abstract class Product {
+
     private Long id;
     private String name;
     private double price;
-    public
-    Product() {}
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
+    public Product() {
     }
 
     public Product(Long id, String name, double price) {
@@ -22,11 +15,33 @@ package uk.ac.westminster.products_api;public class Product {
         this.name = name;
         this.price = price;
     }
-    //The class still compiles. Java does not mind
-    //a missing getter
 
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public double getPrice() { return price; }
+    // Abstract method - subclasses must implement it
+    public abstract String getSummary();
+
+    // Getters
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    // Setters
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
 }
-
