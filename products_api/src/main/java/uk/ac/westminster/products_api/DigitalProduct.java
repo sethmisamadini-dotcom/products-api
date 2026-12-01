@@ -1,52 +1,65 @@
 
-
 package uk.ac.westminster.products_api;
 
-public class DigitalProduct extends Product implements Discountable {
+import org.springframework.stereotype.Service;
 
-    private String downloadUrl;
-    private double fileSizeMB;
-    private double discountedPrice;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
-    // Empty constructor
-    public DigitalProduct() {
+@Service
+public class ProductService {
+
+    private final ProductRepository repository;
+
+    // Constructor injection
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
 
-    // Full constructor
-    public DigitalProduct(Long id, String name, double price,
-                          String downloadUrl, double fileSizeMB) {
-        super(id, name, price);
-        this.downloadUrl = downloadUrl;
-        this.fileSizeMB = fileSizeMB;
-        this.discountedPrice = price;
+    // Get all products
+    public List<Product> findAll() {
+        return repository.findAll();
     }
 
-    // Getter for downloadUrl
-    public String getDownloadUrl() {
-        return downloadUrl;
+    // Get all products (for existing controller)
+    public List<Product> getAllProducts() {
+        return findAll();
     }
 
-    // Getter for fileSizeMB
-    public double getFileSizeMB() {
-        return fileSizeMB;
+    // Add a new product
+    public Product addProduct(Product product) {
+        return repository.save(product);
     }
 
-    // Tutorial 5 - Activity 1: Method Overriding
-    @Override
-    public String getSummary() {
-        return "Digital: " + getName()
-                + " | Download: " + downloadUrl;
+    // Find product by ID
+    public Product findById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
-    // Tutorial 5 - Activity 4: Apply Discount
-    @Override
-    public void applyDiscount(double rate) {
-        this.discountedPrice = getPrice() * (1 - rate);
+    // Get product by ID (for existing controller)
+    public Optional<Product> getProductById(Long id) {
+        return repository.findById(id);
     }
 
-    // Tutorial 5 - Activity 4: Get Discounted Price
-    @Override
-    public double getDiscountedPrice() {
-        return discountedPrice;
+    // Delete a product
+    public void deleteProduct(Long id) {
+        findById(id);
+        repository.delete(id);
+    }
+
+    // Search products by name
+    public List<Product> findByName(String name) {
+        return repository.findAll().stream()
+                .filter(p -> p.getName().contains(name))
+                .collect(Collectors.toList());
+    }
+
+    // Get all product summaries
+    public List<String> getAllSummaries() {
+        return repository.findAll().stream()
+                .map(Product::getSummary)
+                .collect(Collectors.toList());
     }
 }
